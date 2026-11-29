@@ -500,8 +500,25 @@ input::placeholder, textarea::placeholder {
           <p class="text-sm text-slate-400 text-center">下の「乱数生成」ボタンを押すと<br>ここに結果が表示されます</p>
         </div>
 
-        <!-- Copy Result Button -->
-        <div class="mt-4">
+        <!-- Primary Generate Button & Copy Result Button -->
+        <div class="mt-4 space-y-2.5">
+          <button
+            id="generateBtn"
+            type="button"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 active:scale-[0.98] text-white font-bold text-lg shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2.5 transition-all duration-150"
+          >
+            <!-- Dice SVG Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="4" ry="4"></rect>
+              <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+              <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+              <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+              <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+              <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+            </svg>
+            <span>乱数生成</span>
+          </button>
+
           <button
             id="copyResultBtn"
             type="button"
@@ -550,8 +567,8 @@ input::placeholder, textarea::placeholder {
               id="maxInput"
               type="number"
               inputmode="numeric"
-              value="100"
-              placeholder="100"
+              value="6"
+              placeholder="6"
               class="w-full h-12 rounded-2xl bg-slate-50 border border-slate-200 px-4 text-lg font-bold text-slate-800 text-center tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
             >
           </div>
@@ -656,18 +673,6 @@ input::placeholder, textarea::placeholder {
             </div>
           </div>
         </div>
-
-        <!-- Primary Thumb-Friendly Generate Button -->
-        <button
-          id="generateBtn"
-          type="button"
-          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-700 hover:to-sky-600 active:scale-[0.98] text-white font-bold text-lg shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2.5 transition-all duration-150"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
-          </svg>
-          <span>乱数生成</span>
-        </button>
       </section>
 
       <!-- Collapsible History Accordion Section (localStorage) -->
@@ -729,6 +734,47 @@ input::placeholder, textarea::placeholder {
           <!-- History List Container -->
           <div id="historyList" class="space-y-2.5">
             <!-- Rendered dynamically via JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Collapsible Generation Method Info Accordion (Closed by default) -->
+      <section aria-label="乱数生成の仕組み" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <button
+          id="randomInfoToggleBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="randomInfoAccordionBody"
+          class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 active:bg-slate-100/80 transition-colors"
+        >
+          <h2 class="text-sm font-bold text-slate-800">乱数生成の仕組み</h2>
+          <svg
+            id="randomInfoChevronIcon"
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div id="randomInfoAccordionBody" class="hidden border-t border-slate-100 px-4 py-4 bg-slate-50/50">
+          <div class="rounded-2xl bg-white border border-slate-100 p-3.5 space-y-2 text-xs text-slate-600 leading-relaxed">
+            <p>
+              本アプリの乱数生成では、ブラウザ標準の Web Crypto API（crypto.getRandomValues）による暗号論的擬似乱数（CSPRNG）を用いています（非対応環境のみ Math.random() にフォールバック）。
+            </p>
+            <p>
+              指定された整数範囲への変換には棄却サンプリングを採用し、剰余演算に伴うモジュロバイアス（割り切れない端数による確率の偏り）を排除して一様分布を保っています。
+            </p>
+            <p>
+              「重複なし」がONの場合は、範囲サイズと抽出個数に応じて部分的フィッシャー・イェーツ・シャッフル（範囲20,000以下かつ25%超を抽出時）と Set を用いた引き直し方式を自動で切り替えています。
+            </p>
           </div>
         </div>
       </section>
@@ -1285,6 +1331,7 @@ input::placeholder, textarea::placeholder {
         history: [],
         historyLimit: DEFAULT_HISTORY_LIMIT,
         isHistoryOpen: false,
+        isRandomInfoOpen: false,
         toastTimer: null,
         copyResetTimer: null,
         resizeTimer: null,
@@ -1344,6 +1391,9 @@ input::placeholder, textarea::placeholder {
         historyLimitSelect: document.getElementById('historyLimitSelect'),
         historyList: document.getElementById('historyList'),
         clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+        randomInfoToggleBtn: document.getElementById('randomInfoToggleBtn'),
+        randomInfoChevronIcon: document.getElementById('randomInfoChevronIcon'),
+        randomInfoAccordionBody: document.getElementById('randomInfoAccordionBody'),
         tabRandom: document.getElementById('tab-random'),
         tabRoulette: document.getElementById('tab-roulette'),
         confirmModal: document.getElementById('confirmModal'),
@@ -1679,6 +1729,17 @@ input::placeholder, textarea::placeholder {
         els.historyToggleBtn.setAttribute('aria-expanded', String(isOpen));
         els.historyAccordionBody.classList.toggle('hidden', !isOpen);
         els.historyChevronIcon.classList.toggle('rotate-180', isOpen);
+      }
+
+      /**
+       * Open or close the Random generation method info accordion.
+       * @param {boolean} isOpen
+       */
+      function setRandomInfoAccordionOpen(isOpen) {
+        state.isRandomInfoOpen = isOpen;
+        els.randomInfoToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        els.randomInfoAccordionBody.classList.toggle('hidden', !isOpen);
+        els.randomInfoChevronIcon.classList.toggle('rotate-180', isOpen);
       }
 
       /**
@@ -4573,6 +4634,7 @@ input::placeholder, textarea::placeholder {
         loadHistory();
         setSortOrder('none');
         setHistoryAccordionOpen(false);
+        setRandomInfoAccordionOpen(false);
         renderHistory();
 
         // Initialize Roulette state, presets & history
@@ -4620,6 +4682,9 @@ input::placeholder, textarea::placeholder {
         // Collapsible Random History Accordion
         els.historyToggleBtn.addEventListener('click', () => {
           setHistoryAccordionOpen(!state.isHistoryOpen);
+        });
+        els.randomInfoToggleBtn.addEventListener('click', () => {
+          setRandomInfoAccordionOpen(!state.isRandomInfoOpen);
         });
         els.historyLimitSelect.addEventListener('change', handleHistoryLimitChange);
         els.clearHistoryBtn.addEventListener('click', () => {
